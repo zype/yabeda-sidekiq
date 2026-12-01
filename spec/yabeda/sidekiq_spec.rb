@@ -237,12 +237,6 @@ RSpec.describe Yabeda::Sidekiq do
           OpenStruct.new({ name: "mailers", latency: 0 }),
         ],
       )
-      allow(Sidekiq::Queue).to receive(:all).and_return(
-        [
-          OpenStruct.new({ name: "default", latency: 0.5 }),
-          OpenStruct.new({ name: "mailers", latency: 0 }),
-        ],
-      )
       allow(Sidekiq::ProcessSet).to receive(:new).and_return(
         [
           OpenStruct.new({
